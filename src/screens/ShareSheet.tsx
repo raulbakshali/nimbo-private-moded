@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import Cloud from '../Cloud';
 import { Strings } from '../i18n';
@@ -20,7 +20,10 @@ export type ShareData = {
 /** Preview of the image that will be shared + the share button. */
 export default function ShareSheet({ s, data, onClose }: { s: Strings; data: ShareData | null; onClose: () => void }) {
   const ref = useRef<any>(null);
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState<'' | 'copied' | 'failed'>('');
+  useEffect(() => {
+    if (data) setMsg('');
+  }, [data]);
   return (
     <Modal visible={!!data} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={x.scrim} onPress={onClose}>
@@ -54,11 +57,21 @@ export default function ShareSheet({ s, data, onClose }: { s: Strings; data: Sha
               title={`📤 ${s.share}`}
               style={{ alignSelf: 'stretch', marginTop: 14 }}
               onPress={async () => {
-                const ok = await shareCard(ref, data.text);
-                setMsg(ok ? '' : s.shareFailed);
+                setMsg('');
+                const res = await shareCard(ref, data.text, onClose);
+                if (res === 'copied') setMsg('copied');
+                else if (res === 'failed') setMsg('failed');
               }}
             />
-            {!!msg && <Text style={x.msg}>{msg}</Text>}
+            {msg === 'copied' && <Text style={x.ok}>✓ {s.shareCopied}</Text>}
+            {msg === 'failed' && (
+              <View style={x.manual}>
+                <Text style={x.manualT}>{s.shareFailed}</Text>
+                <Text selectable style={x.manualText}>
+                  {data.text}
+                </Text>
+              </View>
+            )}
             <Pressable onPress={onClose} style={{ paddingVertical: 14 }}>
               <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>{s.done}</Text>
             </Pressable>
@@ -83,5 +96,8 @@ const x = StyleSheet.create({
   statV: { fontSize: 18, fontWeight: '900', color: '#fff' },
   statL: { fontSize: 11.5, fontWeight: '700', color: 'rgba(255,255,255,0.85)', marginTop: 2, paddingHorizontal: 4 },
   brand: { marginTop: 12, fontSize: 12.5, fontWeight: '800', color: 'rgba(255,255,255,0.9)' },
-  msg: { color: '#fff', fontWeight: '700', marginTop: 8, textAlign: 'center' },
+  ok: { color: '#9CF0C8', fontWeight: '800', marginTop: 10, textAlign: 'center', fontSize: 15 },
+  manual: { alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: R.md, padding: 12, marginTop: 10 },
+  manualT: { color: '#fff', fontWeight: '800', marginBottom: 6, textAlign: 'center' },
+  manualText: { color: '#fff', fontSize: 14, lineHeight: 20, textAlign: 'center' },
 });

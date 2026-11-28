@@ -179,6 +179,7 @@ const en = {
   chDaysDone: 'days done',
   share: 'Share',
   shareFailed: 'Could not share. Please try again.',
+  shareCopied: 'Copied! Paste it in WhatsApp, Telegram or Instagram',
   shareGoalTitle: 'I reached my water goal!',
   shareGoalText: 'I drank {amount} today and I am on a {streak}-day streak with Bulud ☁️💧',
   shareBadgeTitle: 'New badge: {name}!',

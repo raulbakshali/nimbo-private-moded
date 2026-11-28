@@ -371,7 +371,11 @@ export default function App() {
               }}
               onStartChallenge={startChallenge}
               onStopChallenge={stopChallenge}
-              onInvite={(id) => shareText(fillT(s.chInviteText, { name: s.chl[id][0] }))}
+              onInvite={async (id) => {
+                const r = await shareText(fillT(s.chInviteText, { name: s.chl[id][0] }));
+                if (r === 'copied') setNote(`✓ ${s.shareCopied}`);
+                else if (r === 'failed') setNote(s.shareFailed);
+              }}
               onShareWeek={(t, a, h) => setShareData(weekShare(t, a, h))}
             />
           )}

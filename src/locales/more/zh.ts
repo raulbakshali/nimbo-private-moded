@@ -156,6 +156,7 @@ const more: Locale = {
     "sparkling": "气泡水",
     "smoothie": "奶昔",
     "soda": "汽水"
-  }
+  },
+  "shareCopied": "已复制！粘贴到微信、WhatsApp、Telegram 或 Instagram"
 } as Locale;
 export default more;

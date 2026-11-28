@@ -156,6 +156,7 @@ const more: Locale = {
     "sparkling": "Eau gazeuse",
     "smoothie": "Smoothie",
     "soda": "Soda"
-  }
+  },
+  "shareCopied": "Copié ! Colle-le dans WhatsApp, Telegram ou Instagram"
 } as Locale;
 export default more;

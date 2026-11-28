@@ -156,6 +156,7 @@ const more: Locale = {
     "sparkling": "सोडा वॉटर",
     "smoothie": "स्मूदी",
     "soda": "सॉफ़्ट ड्रिंक"
-  }
+  },
+  "shareCopied": "कॉपी हो गया! WhatsApp, Telegram या Instagram में पेस्ट करें"
 } as Locale;
 export default more;

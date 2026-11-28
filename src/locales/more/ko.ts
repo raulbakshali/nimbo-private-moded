@@ -156,6 +156,7 @@ const more: Locale = {
     "sparkling": "탄산수",
     "smoothie": "스무디",
     "soda": "탄산음료"
-  }
+  },
+  "shareCopied": "복사했어요! WhatsApp, Telegram, Instagram에 붙여넣으세요"
 } as Locale;
 export default more;

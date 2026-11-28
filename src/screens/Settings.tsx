@@ -213,7 +213,7 @@ export default function Settings({ s, profile, sub, note, onChange, onReset, onP
         <Text style={{ color: C.waterDeep, fontWeight: '700' }}>{s.restore}</Text>
       </Pressable>
       <Text style={{ textAlign: 'center', color: C.sub, fontSize: 12 }}>
-        Bulud v1.9 · {Billing.mode === 'test' ? s.testMode : Billing.mode === 'store' ? 'Store' : 'Store off'} · 💧
+        Bulud v2.0 · {Billing.mode === 'test' ? s.testMode : Billing.mode === 'store' ? 'Store' : 'Store off'} · 💧
       </Text>
     </ScrollView>
   );
