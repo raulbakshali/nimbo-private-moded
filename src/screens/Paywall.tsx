@@ -183,7 +183,7 @@ function TestStoreSheet({ s, plan, visible, onCancel, onDone }: { s: Strings; pl
             <Text style={t.name}>
               {s.premium} — {plan === 'monthly' ? s.monthly : s.yearly}
             </Text>
-            <Text style={t.dev}>Bulud: Water Tracker</Text>
+            <Text style={t.dev}>Nimbo: Water Tracker</Text>
             <Text style={t.sub}>{plan === 'yearly' ? s.trial : s.startsToday.split('.')[0]}</Text>
           </View>
         </View>

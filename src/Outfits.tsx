@@ -2,8 +2,8 @@ import React from 'react';
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 /**
- * Bulud's wardrobe — three slots that mix & match.
- * All drawings use Bulud's 260x230 coordinate space:
+ * Nimbo's wardrobe — three slots that mix & match.
+ * All drawings use Nimbo's 260x230 coordinate space:
  * head top ≈ (134, 34) · eyes (112,116) & (158,116) · mouth ≈ y 136 · body bottom y 172.
  */
 export type Slot = 'head' | 'face' | 'neck' | 'extra';
@@ -128,7 +128,7 @@ const buta = (x: number, y: number, s = 1, rot = 0) => (
   />
 );
 
-/** Things that hang BEHIND Bulud (drawn before the body). */
+/** Things that hang BEHIND Nimbo (drawn before the body). */
 export function LookBack({ look, t }: { look: Look; t: number }) {
   if (look.neck !== 'cape') return null;
   const w = (k: number) => Math.sin(t * 3 + k) * 4;
@@ -146,7 +146,7 @@ export function LookBack({ look, t }: { look: Look; t: number }) {
   );
 }
 
-/** Things drawn ON Bulud (after the face): neck, then face, then head. */
+/** Things drawn ON Nimbo (after the face): neck, then face, then head. */
 export function LookFront({ look, t }: { look: Look; t: number }) {
   return (
     <G>
@@ -699,7 +699,7 @@ function Head({ id, t }: { id: HeadId; t: number }) {
   }
 }
 
-/** Extras: things floating around Bulud. */
+/** Extras: things floating around Nimbo. */
 function Extra({ id, t }: { id: ExtraId; t: number }) {
   switch (id) {
     case 'balloon': {

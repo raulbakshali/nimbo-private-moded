@@ -1,7 +1,7 @@
 /**
  * Payments config.
  *
- * TEST MODE (default): leave the keys empty. Purchases run through Bulud's built-in
+ * TEST MODE (default): leave the keys empty. Purchases run through Nimbo's built-in
  * test store — same flow and screens, no money is charged. Works in Expo Go and web.
  *
  * SAFETY: release builds never use the test store. Without keys, Premium can't be bought there.

@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Bulud: Water Tracker",
-    "slug": "bulud-water",
+    "name": "Nimbo: Water Tracker",
+    "slug": "nimbo-water",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.yourname.bulud",
+      "bundleIdentifier": "app.nimbo.water",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -21,11 +21,11 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.yourname.bulud"
+      "package": "app.nimbo.water"
     },
     "web": {
       "favicon": "./assets/favicon.png",
-      "name": "Bulud"
+      "name": "Nimbo"
     },
     "splash": {
       "image": "./assets/splash-icon.png",

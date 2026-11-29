@@ -51,7 +51,7 @@ export default function ShareSheet({ s, data, onClose }: { s: Strings; data: Sha
                   </View>
                 ))}
               </View>
-              <Text style={x.brand}>☁️ Bulud · {s.tagline}</Text>
+              <Text style={x.brand}>☁️ Nimbo · {s.tagline}</Text>
             </View>
             <Button
               title={`📤 ${s.share}`}

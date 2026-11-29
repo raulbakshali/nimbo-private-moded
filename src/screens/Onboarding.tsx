@@ -14,7 +14,7 @@ export default function Onboarding({ profile, onDone, askPermission }: { profile
   const goal = calcGoal(p.weightKg, p.activity, p.hot);
   const set = (patch: Partial<Profile>) => setP((o) => ({ ...o, ...patch }));
   const steps = 6;
-  // Bulud fills a little more at each step — the onboarding itself "waters" him
+  // Nimbo fills a little more at each step — the onboarding itself "waters" him
   const fill = [0.12, 0.3, 0.5, 0.7, 0.85, 1][step];
 
   const next = () => (step < steps - 1 ? setStep(step + 1) : onDone({ ...p, goalMl: goal, onboarded: true }));

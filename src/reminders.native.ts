@@ -88,7 +88,7 @@ export async function schedule(plan: RemindPlan) {
         const body = i === 0 && plan.challengeLine ? plan.challengeLine : lines[(n + d) % lines.length];
         await Notifications.scheduleNotificationAsync({
           identifier: `water-${when.getTime()}`,
-          content: { title: 'Bulud ☁️', body, sound: true },
+          content: { title: 'Nimbo ☁️', body, sound: true },
           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: when, channelId: CHANNEL },
         });
         n++;
@@ -125,7 +125,7 @@ export async function sendTest(lang: Lang): Promise<boolean> {
   if (!(await requestPermission())) return false;
   try {
     await Notifications.scheduleNotificationAsync({
-      content: { title: 'Bulud ☁️', body: STRINGS[lang].reminderLines[0], sound: true },
+      content: { title: 'Nimbo ☁️', body: STRINGS[lang].reminderLines[0], sound: true },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 5, channelId: CHANNEL },
     });
     return true;
@@ -143,7 +143,7 @@ export async function scheduleTrialEnd(trialEndsAt: number, lang: Lang) {
     if (!(await requestPermission())) return;
     await Notifications.scheduleNotificationAsync({
       identifier: 'trial-end',
-      content: { title: 'Bulud ☁️', body: STRINGS[lang].trialEndPush, sound: true },
+      content: { title: 'Nimbo ☁️', body: STRINGS[lang].trialEndPush, sound: true },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(when), channelId: CHANNEL },
     });
   } catch {}

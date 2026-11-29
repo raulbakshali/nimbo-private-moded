@@ -5,7 +5,7 @@ import { C } from './theme';
 import { Look, LookBack, LookFront, NO_LOOK } from './Outfits';
 
 /**
- * Bulud — a chubby cloud that fills with water as the user drinks.
+ * Nimbo — a chubby cloud that fills with water as the user drinks.
  * progress: 0..1+ (target), the displayed level eases toward it.
  */
 const W = 260;
