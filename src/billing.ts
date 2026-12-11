@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from 'react';
 import { Linking, Platform } from 'react-native';
 import { PRICES } from './config';
 import * as RC from './revenuecat';
@@ -113,4 +114,25 @@ export async function testFastForward(current: Sub): Promise<Sub> {
   if (!s.active) s = { ...s, renewsAt: Date.now() - 1000 };
   await writeReceipt(s.plan ? s : null);
   return s;
+}
+
+/** Where the money is charged, for the legal line on the paywall. */
+export const storeName = Platform.OS === 'ios' ? 'Apple ID' : 'Google Play';
+
+let labels = { monthly: PRICES.monthly.label, yearly: PRICES.yearly.label };
+/** Price labels: the store's own localized prices in real mode, the USD test prices otherwise. */
+export function usePrices() {
+  const [l, setL] = useState(labels);
+  useEffect(() => {
+    if (mode !== 'store') return;
+    let alive = true;
+    RC.prices().then((p) => {
+      labels = { monthly: p.monthly ?? labels.monthly, yearly: p.yearly ?? labels.yearly };
+      if (alive) setL(labels);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return l;
 }

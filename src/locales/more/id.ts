@@ -157,6 +157,8 @@ const more: Locale = {
     "smoothie": "Smoothie",
     "soda": "Soda"
   },
-  "shareCopied": "Disalin! Tempel di WhatsApp, Telegram, atau Instagram"
+  "shareCopied": "Disalin! Tempel di WhatsApp, Telegram, atau Instagram",
+  "notMedical": "Nimbo bukan aplikasi medis. Target harianmu hanyalah perkiraan — tanyakan kebutuhanmu ke dokter.",
+  "privacyPolicy": "Kebijakan Privasi"
 } as Locale;
 export default more;

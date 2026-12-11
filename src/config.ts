@@ -19,3 +19,6 @@ export const PRICES = {
   monthly: { label: '$3.99', period: 'mo', days: 30 },
   yearly: { label: '$19.99', period: 'yr', days: 365, trialDays: 7 },
 };
+
+/** Public web page with the privacy policy (shown in Settings and on the paywall). */
+export const PRIVACY_URL = '';

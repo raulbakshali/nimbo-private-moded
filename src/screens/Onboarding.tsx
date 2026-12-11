@@ -112,6 +112,7 @@ export default function Onboarding({ profile, onDone, askPermission }: { profile
               </View>
             ))}
           </Card>
+          <Text style={{ color: C.sub, fontSize: 12, textAlign: 'center', marginTop: 12, paddingHorizontal: 8 }}>{s.notMedical}</Text>
         </View>
       )}
 

@@ -157,6 +157,8 @@ const more: Locale = {
     "smoothie": "Smoothie",
     "soda": "Limo"
   },
-  "shareCopied": "Kopiert! Füge es in WhatsApp, Telegram oder Instagram ein"
+  "shareCopied": "Kopiert! Füge es in WhatsApp, Telegram oder Instagram ein",
+  "notMedical": "Nimbo ist keine medizinische App. Dein Tagesziel ist eine Schätzung – frag eine Ärztin oder einen Arzt nach deinem Bedarf.",
+  "privacyPolicy": "Datenschutzerklärung"
 } as Locale;
 export default more;

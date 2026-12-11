@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import Cloud from '../Cloud';
 import * as Billing from '../billing';
 import type { Sub } from '../billing';
-import { PRICES } from '../config';
+import { PRIVACY_URL } from '../config';
 import { Strings } from '../i18n';
 import * as Reminders from '../reminders';
 import LanguagePicker from '../LanguagePicker';
@@ -119,6 +119,7 @@ const fmtDate = (ms: number | undefined, lang: string) => {
 
 export default function Settings({ s, profile, sub, note, onChange, onReset, onPremium, onManage, onRestore, onFastForward, onWardrobe }: Props) {
   const [arm, setArm] = useState(false);
+  const price = Billing.usePrices();
   const step = profile.unit === 'ml' ? 50 : 59.15; // 2 oz
   return (
     <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 12, gap: 12 }}>
@@ -130,7 +131,7 @@ export default function Settings({ s, profile, sub, note, onChange, onReset, onP
             <View style={{ flex: 1 }}>
               <Text style={z.proT}>✨ {s.premiumActive}</Text>
               <Text style={z.proS}>
-                {sub.plan === 'monthly' ? s.monthly : s.yearly} · {PRICES[sub.plan ?? 'monthly'].label} {sub.plan === 'yearly' ? s.perYear : s.perMonth}
+                {sub.plan === 'monthly' ? s.monthly : s.yearly} · {sub.plan === 'yearly' ? price.yearly : price.monthly} {sub.plan === 'yearly' ? s.perYear : s.perMonth}
               </Text>
               <Text style={z.proS}>
                 {sub.trial ? s.trialUntil : sub.willRenew ? s.renewsOn : s.endsOn}: {fmtDate(sub.renewsAt, profile.lang)}
@@ -212,8 +213,14 @@ export default function Settings({ s, profile, sub, note, onChange, onReset, onP
       <Pressable onPress={onRestore} style={{ alignItems: 'center', padding: 6 }}>
         <Text style={{ color: C.waterDeep, fontWeight: '700' }}>{s.restore}</Text>
       </Pressable>
+      {!!PRIVACY_URL && (
+        <Pressable onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} style={{ alignItems: 'center', padding: 6 }} accessibilityRole="link">
+          <Text style={{ color: C.waterDeep, fontWeight: '700' }}>{s.privacyPolicy}</Text>
+        </Pressable>
+      )}
+      <Text style={{ textAlign: 'center', color: C.sub, fontSize: 12, paddingHorizontal: 12 }}>{s.notMedical}</Text>
       <Text style={{ textAlign: 'center', color: C.sub, fontSize: 12 }}>
-        Nimbo v2.1 · {Billing.mode === 'test' ? s.testMode : Billing.mode === 'store' ? 'Store' : 'Store off'} · 💧
+        Nimbo v2.2 · {Billing.mode === 'test' ? s.testMode : Billing.mode === 'store' ? 'Store' : 'Store off'} · 💧
       </Text>
     </ScrollView>
   );

@@ -9,3 +9,4 @@ export const purchase = async (_plan: Plan): Promise<Sub> => {
 export const restore = async (): Promise<Sub | null> => null;
 export const testAllowed = () => true; // web preview only
 export const listen = (_cb: (s: Sub) => void) => () => {};
+export const prices = async (): Promise<{ monthly?: string; yearly?: string }> => ({});

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Cloud from '../Cloud';
 import * as Billing from '../billing';
 import type { Plan, Sub } from '../billing';
-import { PRICES } from '../config';
+import { PRIVACY_URL } from '../config';
 import { Strings } from '../i18n';
 import { C, R } from '../theme';
 import { Bouncy, Button, st } from '../ui';
@@ -15,6 +15,8 @@ export default function Paywall({ s, visible, source = 'feature', onClose, onSub
   const [sheet, setSheet] = useState(false); // test-store confirm sheet
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
+  const price = Billing.usePrices();
+  const trialThen = s.trialThen.replace('{price}', price.yearly);
 
   useEffect(() => {
     if (!visible) return;
@@ -73,7 +75,7 @@ export default function Paywall({ s, visible, source = 'feature', onClose, onSub
             <View style={{ flex: 1 }}>
               <Text style={p.planT}>{s.monthly}</Text>
               <Text style={p.planSub}>
-                {PRICES.monthly.label} {s.perMonth}
+                {price.monthly} {s.perMonth}
               </Text>
             </View>
           </Bouncy>
@@ -82,7 +84,7 @@ export default function Paywall({ s, visible, source = 'feature', onClose, onSub
             <View style={{ flex: 1 }}>
               <Text style={p.planT}>{s.yearly}</Text>
               <Text style={p.planSub}>
-                {s.trial} · {PRICES.yearly.label} {s.perYear}
+                {s.trial} · {price.yearly} {s.perYear}
               </Text>
             </View>
             <View style={p.badge}>
@@ -92,7 +94,7 @@ export default function Paywall({ s, visible, source = 'feature', onClose, onSub
         </View>
 
         <Button
-          title={busy ? s.processing : plan === 'yearly' ? s.startTrial : `${s.subscribe} · ${PRICES.monthly.label}`}
+          title={busy ? s.processing : plan === 'yearly' ? s.startTrial : `${s.subscribe} · ${price.monthly}`}
           kind="sun"
           style={{ alignSelf: 'stretch', marginTop: 22 }}
           onPress={busy ? undefined : buy}
@@ -119,13 +121,18 @@ export default function Paywall({ s, visible, source = 'feature', onClose, onSub
             ))}
           </View>
         )}
-        <Text style={p.small}>{plan === 'yearly' ? s.trialThen : s.startsToday}</Text>
+        <Text style={p.small}>{plan === 'yearly' ? trialThen : s.startsToday}</Text>
         {!!msg && <Text style={p.msg}>{msg}</Text>}
         <Button title={s.continueFree} kind="ghost" onPress={onClose} style={{ alignSelf: 'stretch', marginTop: 4 }} />
         <Pressable onPress={restore} hitSlop={8} style={p.restore} accessibilityRole="button">
           <Text style={p.restoreT}>{s.restore}</Text>
         </Pressable>
-        <Text style={[p.small, { fontSize: 11, marginTop: 4 }]}>{s.legal}</Text>
+        <Text style={[p.small, { fontSize: 11, marginTop: 4 }]}>{s.legal.replace('{store}', Billing.storeName)}</Text>
+        {!!PRIVACY_URL && (
+          <Pressable onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} hitSlop={8} accessibilityRole="link">
+            <Text style={[p.restoreT, { fontSize: 12, marginTop: 6 }]}>{s.privacyPolicy}</Text>
+          </Pressable>
+        )}
         {Billing.mode === 'test' && <Text style={p.testTag}>{s.testMode}</Text>}
       </ScrollView>
 
@@ -149,7 +156,8 @@ function TestStoreSheet({ s, plan, visible, onCancel, onDone }: { s: Strings; pl
   useEffect(() => {
     if (visible) setStage('confirm');
   }, [visible]);
-  const price = PRICES[plan];
+  const prices = Billing.usePrices();
+  const price = { label: plan === 'monthly' ? prices.monthly : prices.yearly };
 
   const confirm = async () => {
     setStage('busy');
@@ -183,7 +191,7 @@ function TestStoreSheet({ s, plan, visible, onCancel, onDone }: { s: Strings; pl
             <Text style={t.name}>
               {s.premium} — {plan === 'monthly' ? s.monthly : s.yearly}
             </Text>
-            <Text style={t.dev}>Nimbo: Water Tracker</Text>
+            <Text style={t.dev}>Nimbo</Text>
             <Text style={t.sub}>{plan === 'yearly' ? s.trial : s.startsToday.split('.')[0]}</Text>
           </View>
         </View>
@@ -191,7 +199,7 @@ function TestStoreSheet({ s, plan, visible, onCancel, onDone }: { s: Strings; pl
           <Text style={t.priceL}>{plan === 'monthly' ? s.perMonth : s.perYear}</Text>
           <Text style={t.price}>{price.label}</Text>
         </View>
-        <Text style={t.fine}>{plan === 'yearly' ? s.trialThen : s.startsToday}</Text>
+        <Text style={t.fine}>{plan === 'yearly' ? s.trialThen.replace('{price}', prices.yearly) : s.startsToday}</Text>
 
         {stage === 'confirm' && <Button title={s.subscribe} onPress={confirm} style={{ marginTop: 14, backgroundColor: '#0A84FF' }} />}
         {stage === 'busy' && (

@@ -71,3 +71,14 @@ export function listen(cb: (s: Sub) => void) {
   Purchases.addCustomerInfoUpdateListener(l);
   return () => Purchases.removeCustomerInfoUpdateListener(l);
 }
+
+/** Localized prices from Google Play / App Store, e.g. "₼6.79" — shown instead of the USD fallback. */
+export async function prices(): Promise<{ monthly?: string; yearly?: string }> {
+  try {
+    const pkgs = (await Purchases.getOfferings()).current?.availablePackages ?? [];
+    const by = (t: PACKAGE_TYPE) => pkgs.find((p) => p.packageType === t)?.product.priceString;
+    return { monthly: by(PACKAGE_TYPE.MONTHLY), yearly: by(PACKAGE_TYPE.ANNUAL) };
+  } catch {
+    return {};
+  }
+}
