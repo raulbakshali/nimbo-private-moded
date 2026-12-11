@@ -159,6 +159,7 @@ const more: Locale = {
   },
   "shareCopied": "Kopyalandı! WhatsApp, Telegram veya Instagram’a yapıştır",
   "notMedical": "Nimbo tıbbi bir uygulama değildir. Günlük hedef bir tahmindir — kendi ihtiyaçların için doktoruna danış.",
-  "privacyPolicy": "Gizlilik Politikası"
+  "privacyPolicy": "Gizlilik Politikası",
+  "wardrobeShort": "Gardırop"
 } as Locale;
 export default more;

@@ -182,6 +182,7 @@ const en = {
   shareCopied: 'Copied! Paste it in WhatsApp, Telegram or Instagram',
   notMedical: "Nimbo is not a medical app. Your daily goal is an estimate — ask a doctor about your own needs.",
   privacyPolicy: "Privacy Policy",
+  wardrobeShort: "Wardrobe",
   shareGoalTitle: 'I reached my water goal!',
   shareGoalText: 'I drank {amount} today and I am on a {streak}-day streak with Nimbo ☁️💧',
   shareBadgeTitle: 'New badge: {name}!',

@@ -24,6 +24,7 @@ import Wardrobe from './src/screens/Wardrobe';
 import { CustomDrink, dayKey, dayTotal, defaultState, goalFor, load, Profile, save, State, streaks, wipe } from './src/store';
 import { C, R } from './src/theme';
 import { Bouncy, Button, st } from './src/ui';
+import TabIcon, { TabIconName } from './src/TabIcons';
 
 type Tab = 'home' | 'stats' | 'settings';
 
@@ -418,16 +419,29 @@ export default function App() {
         <SafeAreaView edges={['bottom']} style={a.tabs}>
           {(
             [
-              ['home', '☁️', s.home],
-              ['stats', '📊', s.stats],
-              ['settings', '⚙️', s.settings],
-            ] as [Tab, string, string][]
-          ).map(([id, icon, label]) => (
-            <Bouncy grow key={id} onPress={() => setTab(id)} style={[a.tab, tab === id && a.tabOn]}>
-              <Text style={{ fontSize: 20 }}>{icon}</Text>
-              <Text style={[a.tabT, tab === id && { color: C.waterDeep }]}>{label}</Text>
-            </Bouncy>
-          ))}
+              ['home', s.home],
+              ['stats', s.stats],
+              ['wardrobe', s.wardrobeShort],
+              ['settings', s.settings],
+            ] as [TabIconName, string][]
+          ).map(([id, label]) => {
+            const on = id === 'wardrobe' ? wardrobe : tab === id && !wardrobe;
+            return (
+              <Bouncy
+                grow
+                key={id}
+                onPress={() => (id === 'wardrobe' ? setWardrobe(true) : setTab(id))}
+                style={a.tab}
+              >
+                <View style={[a.tabIcon, on && a.tabIconOn]}>
+                  <TabIcon name={id} active={on} />
+                </View>
+                <Text style={[a.tabT, on && a.tabTOn]} numberOfLines={1}>
+                  {label}
+                </Text>
+              </Bouncy>
+            );
+          })}
         </SafeAreaView>
 
         {sheets}
@@ -512,10 +526,24 @@ export default function App() {
 }
 
 const a = StyleSheet.create({
-  tabs: { flexDirection: 'row', backgroundColor: '#fff', paddingHorizontal: 12, paddingTop: 8, borderTopWidth: 1, borderTopColor: C.line, gap: 8 },
-  tab: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: R.md, marginBottom: 6 },
-  tabOn: { backgroundColor: '#E3F2FF' },
-  tabT: { fontSize: 12, fontWeight: '800', color: C.sub, marginTop: 2 },
+  tabs: {
+    flexDirection: 'row',
+    backgroundColor: '#fff',
+    paddingHorizontal: 10,
+    paddingTop: 8,
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    shadowColor: '#2E86E8',
+    shadowOpacity: 0.12,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: -4 },
+    elevation: 12,
+  },
+  tab: { flex: 1, alignItems: 'center', paddingTop: 2, paddingBottom: 8 },
+  tabIcon: { width: 54, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  tabIconOn: { backgroundColor: '#E3F2FF' },
+  tabT: { fontSize: 11.5, fontWeight: '700', color: '#93A7BD', marginTop: 3 },
+  tabTOn: { color: C.waterDeep, fontWeight: '800' },
   partyScrim: { flex: 1, backgroundColor: 'rgba(22,50,79,0.45)', alignItems: 'center', justifyContent: 'center', padding: 24 },
   party: { backgroundColor: '#fff', borderRadius: 30, padding: 24, alignItems: 'center', width: '100%', maxWidth: 380 },
   toast: { position: 'absolute', bottom: 96, left: 20, right: 20, backgroundColor: C.ink, borderRadius: R.md, padding: 14 },

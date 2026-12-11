@@ -159,6 +159,7 @@ const more: Locale = {
   },
   "shareCopied": "Disalin! Tempel di WhatsApp, Telegram, atau Instagram",
   "notMedical": "Nimbo bukan aplikasi medis. Target harianmu hanyalah perkiraan — tanyakan kebutuhanmu ke dokter.",
-  "privacyPolicy": "Kebijakan Privasi"
+  "privacyPolicy": "Kebijakan Privasi",
+  "wardrobeShort": "Lemari"
 } as Locale;
 export default more;
