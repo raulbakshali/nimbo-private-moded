@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Nimbo",
-    "slug": "nimbo-water",
+    "slug": "nimbo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -47,6 +47,11 @@
         }
       ],
       "expo-sharing"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "54bbf9a0-a76e-4767-9fe4-6af8a413376c"
+      }
+    }
   }
 }
