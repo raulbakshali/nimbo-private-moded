@@ -4,7 +4,7 @@ import Cloud from '../Cloud';
 import * as Billing from '../billing';
 import type { Sub } from '../billing';
 import { SUPPORT_EMAIL } from '../config';
-import { openPrivacy, openSupport, openTerms } from '../Legal';
+import { openSupport, useLegal } from '../Legal';
 import { Strings } from '../i18n';
 import * as Reminders from '../reminders';
 import LanguagePicker from '../LanguagePicker';
@@ -121,6 +121,7 @@ const fmtDate = (ms: number | undefined, lang: string) => {
 export default function Settings({ s, profile, sub, note, onChange, onReset, onPremium, onManage, onRestore, onFastForward, onWardrobe }: Props) {
   const [arm, setArm] = useState(false);
   const price = Billing.usePrices();
+  const legal = useLegal(s);
   const step = profile.unit === 'ml' ? 50 : 59.15; // 2 oz
   return (
     <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 12, gap: 12 }}>
@@ -204,8 +205,8 @@ export default function Settings({ s, profile, sub, note, onChange, onReset, onP
         <Text style={[z.label, { marginTop: 10, marginBottom: 2 }]}>{s.legalTitle}</Text>
         {(
           [
-            ['🔒', s.privacyPolicy, openPrivacy],
-            ['📄', s.termsOfUse, openTerms],
+            ['🔒', s.privacyPolicy, () => legal.open('privacy')],
+            ['📄', s.termsOfUse, () => legal.open('terms')],
             ...(SUPPORT_EMAIL ? [['✉️', s.contactSupport, openSupport]] : []),
           ] as [string, string, () => void][]
         ).map(([icon, label, go], i) => (
@@ -215,6 +216,7 @@ export default function Settings({ s, profile, sub, note, onChange, onReset, onP
             <Text style={z.legalArrow}>›</Text>
           </Pressable>
         ))}
+        {legal.sheet}
       </Card>
 
       <Pressable
