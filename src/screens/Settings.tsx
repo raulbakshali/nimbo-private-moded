@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import Cloud from '../Cloud';
 import * as Billing from '../billing';
 import type { Sub } from '../billing';
-import { PRIVACY_URL } from '../config';
+import { SUPPORT_EMAIL } from '../config';
+import { openPrivacy, openSupport, openTerms } from '../Legal';
 import { Strings } from '../i18n';
 import * as Reminders from '../reminders';
 import LanguagePicker from '../LanguagePicker';
@@ -199,6 +200,23 @@ export default function Settings({ s, profile, sub, note, onChange, onReset, onP
 
       <RemindersCard s={s} profile={profile} onChange={onChange} />
 
+      <Card style={{ paddingVertical: 6 }}>
+        <Text style={[z.label, { marginTop: 10, marginBottom: 2 }]}>{s.legalTitle}</Text>
+        {(
+          [
+            ['🔒', s.privacyPolicy, openPrivacy],
+            ['📄', s.termsOfUse, openTerms],
+            ...(SUPPORT_EMAIL ? [['✉️', s.contactSupport, openSupport]] : []),
+          ] as [string, string, () => void][]
+        ).map(([icon, label, go], i) => (
+          <Pressable key={label} onPress={go} style={[z.legalRow, i > 0 && z.legalLine]} accessibilityRole="link">
+            <Text style={{ fontSize: 17 }}>{icon}</Text>
+            <Text style={z.legalT}>{label}</Text>
+            <Text style={z.legalArrow}>›</Text>
+          </Pressable>
+        ))}
+      </Card>
+
       <Pressable
         onPress={() => {
           if (arm) {
@@ -213,20 +231,19 @@ export default function Settings({ s, profile, sub, note, onChange, onReset, onP
       <Pressable onPress={onRestore} style={{ alignItems: 'center', padding: 6 }}>
         <Text style={{ color: C.waterDeep, fontWeight: '700' }}>{s.restore}</Text>
       </Pressable>
-      {!!PRIVACY_URL && (
-        <Pressable onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} style={{ alignItems: 'center', padding: 6 }} accessibilityRole="link">
-          <Text style={{ color: C.waterDeep, fontWeight: '700' }}>{s.privacyPolicy}</Text>
-        </Pressable>
-      )}
       <Text style={{ textAlign: 'center', color: C.sub, fontSize: 12, paddingHorizontal: 12 }}>{s.notMedical}</Text>
       <Text style={{ textAlign: 'center', color: C.sub, fontSize: 12 }}>
-        Nimbo v2.2 · {Billing.mode === 'test' ? s.testMode : Billing.mode === 'store' ? 'Store' : 'Store off'} · 💧
+        Nimbo v2.3 · {Billing.mode === 'test' ? s.testMode : Billing.mode === 'store' ? 'Store' : 'Store off'} · 💧
       </Text>
     </ScrollView>
   );
 }
 
 const z = StyleSheet.create({
+  legalRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13 },
+  legalLine: { borderTopWidth: 1, borderTopColor: C.line },
+  legalT: { flex: 1, fontSize: 16, fontWeight: '700', color: C.ink },
+  legalArrow: { fontSize: 22, color: C.sub, fontWeight: '700' },
   premium: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.sun, borderRadius: R.lg, padding: 18, paddingRight: 8 },
   hours: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
   hourBox: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#F4F8FC', borderRadius: R.md, paddingHorizontal: 6, height: 46 },

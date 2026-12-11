@@ -20,5 +20,8 @@ export const PRICES = {
   yearly: { label: '$19.99', period: 'yr', days: 365, trialDays: 7 },
 };
 
-/** Public web page with the privacy policy (shown in Settings and on the paywall). */
-export const PRIVACY_URL = '';
+/** Public legal pages (GitHub Pages of the Nimbo Cloud site) and the support address. */
+export const SITE_URL = 'https://raulbakshali.github.io/nimbocloud';
+export const PRIVACY_URL = SITE_URL + '/nimbo/privacy.html';
+export const TERMS_URL = SITE_URL + '/nimbo/terms.html';
+export const SUPPORT_EMAIL = '';

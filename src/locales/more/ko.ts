@@ -160,6 +160,11 @@ const more: Locale = {
   "shareCopied": "복사했어요! WhatsApp, Telegram, Instagram에 붙여넣으세요",
   "notMedical": "Nimbo는 의료 앱이 아닙니다. 하루 목표는 추정치이니, 본인에게 맞는 양은 의사와 상담하세요.",
   "privacyPolicy": "개인정보처리방침",
-  "wardrobeShort": "옷장"
+  "wardrobeShort": "옷장",
+  "termsOfUse": "이용약관",
+  "agreeLegal": "계속하면 다음에 동의하게 됩니다:",
+  "and": "및",
+  "legalTitle": "정보 및 법적 고지",
+  "contactSupport": "고객 지원 문의"
 } as Locale;
 export default more;

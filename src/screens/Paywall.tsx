@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Cloud from '../Cloud';
 import * as Billing from '../billing';
 import type { Plan, Sub } from '../billing';
-import { PRIVACY_URL } from '../config';
+import { LegalLinks } from '../Legal';
 import { Strings } from '../i18n';
 import { C, R } from '../theme';
 import { Bouncy, Button, st } from '../ui';
@@ -128,11 +128,7 @@ export default function Paywall({ s, visible, source = 'feature', onClose, onSub
           <Text style={p.restoreT}>{s.restore}</Text>
         </Pressable>
         <Text style={[p.small, { fontSize: 11, marginTop: 4 }]}>{s.legal.replace('{store}', Billing.storeName)}</Text>
-        {!!PRIVACY_URL && (
-          <Pressable onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} hitSlop={8} accessibilityRole="link">
-            <Text style={[p.restoreT, { fontSize: 12, marginTop: 6 }]}>{s.privacyPolicy}</Text>
-          </Pressable>
-        )}
+        <LegalLinks s={s} />
         {Billing.mode === 'test' && <Text style={p.testTag}>{s.testMode}</Text>}
       </ScrollView>
 

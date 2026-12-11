@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Cloud from '../Cloud';
 import { STRINGS } from '../i18n';
 import LanguagePicker from '../LanguagePicker';
+import { LegalAgree } from '../Legal';
 import { calcGoal, fmt, Profile } from '../store';
 import { C, R } from '../theme';
 import { Bouncy, Button, Card, Chip, st } from '../ui';
@@ -142,6 +143,7 @@ export default function Onboarding({ profile, onDone, askPermission }: { profile
         ) : (
           <>
             <Button title={step === 0 ? s.start : s.next} onPress={next} />
+            {step === 0 && <LegalAgree s={s} />}
             {step > 0 && <Button title={s.back} kind="ghost" onPress={() => setStep(step - 1)} />}
           </>
         )}

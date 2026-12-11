@@ -160,6 +160,11 @@ const more: Locale = {
   "shareCopied": "Copiado! Cole no WhatsApp, Telegram ou Instagram",
   "notMedical": "O Nimbo não é um app médico. Sua meta diária é uma estimativa — consulte um médico sobre suas necessidades.",
   "privacyPolicy": "Política de Privacidade",
-  "wardrobeShort": "Guarda-roupa"
+  "wardrobeShort": "Guarda-roupa",
+  "termsOfUse": "Termos de Uso",
+  "agreeLegal": "Ao continuar, você concorda com nossos",
+  "and": "e a",
+  "legalTitle": "Sobre e jurídico",
+  "contactSupport": "Falar com o suporte"
 } as Locale;
 export default more;
